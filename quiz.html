@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fce4ec;
+      padding: 20px;
+    }
+
+    .quiz-container {
+      background: #fff;
+      padding: 25px;
+      max-width: 600px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #d81b60;
+    }
+
+    .question-container {
+      margin-top: 20px;
+    }
+
+    .question-container h3 {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #d81b60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ad1457;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      color: #4a148c;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <h1>Simple Quiz</h1>
+    <div id="quizBox" class="question-container"></div>
+    <div class="result" id="resultBox" style="display: none;"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "What does HTML stand for?",
+        options: ["Hyper Text Markup Language", "Home Tool Markup Language", "Hyperlinks and Text Markup Language"],
+        answer: 0
+      },
+      {
+        question: "Which language is used for styling web pages?",
+        options: ["HTML", "CSS", "JavaScript"],
+        answer: 1
+      },
+      {
+        question: "What does CSS stand for?",
+        options: ["Creative Style Sheet", "Cascading Style Sheet", "Colorful Style Sheet"],
+        answer: 1
+      },
+      {
+        question: "Which is not a programming language?",
+        options: ["Python", "Java", "HTML"],
+        answer: 2
+      },
+      {
+        question: "Which language is used for web apps?",
+        options: ["PHP", "Python", "All of the above"],
+        answer: 2
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const quizBox = document.getElementById("quizBox");
+    const resultBox = document.getElementById("resultBox");
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      quizBox.innerHTML = `
+        <h3>Question ${currentQuestion + 1}: ${q.question}</h3>
+        ${q.options.map((opt, i) => `
+          <label>
+            <input type="radio" name="answer" value="${i}">
+            ${opt}
+          </label>`).join('')}
+        <button onclick="nextQuestion()">Next</button>
+      `;
+    }
+
+    function nextQuestion() {
+      const selected = document.querySelector('input[name="answer"]:checked');
+      if (!selected) {
+        alert("Please select an answer.");
+        return;
+      }
+
+      const answer = parseInt(selected.value);
+      if (answer === questions[currentQuestion].answer) {
+        score++;
+      }
+
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      quizBox.style.display = "none";
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `You scored ${score} out of ${questions.length}`;
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>

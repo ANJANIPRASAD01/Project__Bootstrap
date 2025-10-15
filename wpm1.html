@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration Form</title>
+  <style>
+    body {
+      background-color: #ffd9d9;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 600px;
+      margin: 30px auto;
+      padding: 30px;
+    } 
+
+    h1 {
+      text-align: center;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      font-size: 16px;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      margin-right: 5px;
+    }
+
+    .code {
+      width: 50px;
+      text-align: center;
+      background-color: #eee;
+      border: 1px solid #ccc;
+    }
+
+    .hint {
+      font-size: 14px;
+      color: #555;
+      margin-left: 10px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100px;
+      padding: 10px;
+      font-size: 16px;
+      align-self: center;
+      background-color: #eee;
+      border: 1px solid #aaa;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ccc;
+    }
+
+    .output {
+      margin-top: 30px;
+      padding: 15px;
+      background-color: #fff0f0;
+      border: 1px solid #cc9999;
+    }
+
+    .output h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .output p {
+      font-size: 16px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Student Registration Form</h1>
+    <form id="registrationForm">
+      <label>Roll no. :</label>
+      <input type="text" id="roll">
+
+      <label>Student name :</label>
+      <input type="text" placeholder="First Name" id="fname">
+      <input type="text" placeholder="Last Name" id="lname">
+
+      <label>Father's name :</label>
+      <input type="text" id="father">
+
+      <label>Date of birth :</label>
+      <input type="text" placeholder="Day" id="day">
+      <input type="text" placeholder="Month" id="month">
+      <input type="text" placeholder="Year" id="year">
+      <span class="hint">(DD-MM-YYYY)</span>
+
+      <label>Mobile no. :</label>
+      <input type="text" value="+91" disabled class="code">
+      <input type="text" id="mobile">
+
+      <label>Email id :</label>
+      <input type="email" id="email">
+
+      <label>Password :</label>
+      <input type="password" id="password">
+
+      <label>Gender :</label>
+      <input type="radio" name="gender" value="Male"> Male
+      <input type="radio" name="gender" value="Female"> Female
+
+      <label>Department :</label>
+      <input type="checkbox" value="CSE" class="dept"> CSE
+      <input type="checkbox" value="IT" class="dept"> IT
+      <input type="checkbox" value="ECE" class="dept"> ECE
+      <input type="checkbox" value="Civil" class="dept"> Civil
+      <input type="checkbox" value="Mech" class="dept"> Mech
+
+      <label>Course :</label>
+      <select id="course">
+        <option>------------------------ Select Current Course's ------------------------</option>
+        <option>B.Tech</option>
+        <option>M.Tech</option>
+        <option>BCA</option>
+        <option>MCA</option>
+      </select>
+
+      <label>City :</label>
+      <input type="text" id="city">
+
+      <label>Address :</label>
+      <textarea rows="4" cols="40" id="address"></textarea>
+
+      <button type="button" onclick="showDetails()">Register</button>
+    </form>
+
+    <div class="output" id="output" style="display: none;">
+      <h2>Student Details</h2>
+      <p id="showDetails"></p>
+    </div>
+  </div>
+
+  <script>
+    function showDetails() {
+      const roll = document.getElementById("roll").value;
+      const fname = document.getElementById("fname").value;
+      const lname = document.getElementById("lname").value;
+      const father = document.getElementById("father").value;
+      const dob = `${document.getElementById("day").value}-${document.getElementById("month").value}-${document.getElementById("year").value}`;
+      const mobile = document.getElementById("mobile").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const gender = document.querySelector('input[name="gender"]:checked')?.value || "Not specified";
+      const departments = Array.from(document.querySelectorAll(".dept:checked")).map(d => d.value).join(", ");
+      const course = document.getElementById("course").value;
+      const city = document.getElementById("city").value;
+      const address = document.getElementById("address").value;
+
+      const outputDiv = document.getElementById("output");
+      const showDetails = document.getElementById("showDetails");
+
+      showDetails.innerHTML = `
+        <strong>Roll No:</strong> ${roll}<br>
+        <strong>Name:</strong> ${fname} ${lname}<br>
+        <strong>Father's Name:</strong> ${father}<br>
+        <strong>Date of Birth:</strong> ${dob}<br>
+        <strong>Mobile:</strong> +91-${mobile}<br>
+        <strong>Email:</strong> ${email}<br>
+        <strong>Password:</strong> ${password}<br>
+        <strong>Gender:</strong> ${gender}<br>
+        <strong>Department:</strong> ${departments}<br>
+        <strong>Course:</strong> ${course}<br>
+        <strong>City:</strong> ${city}<br>
+        <strong>Address:</strong> ${address}
+      `;
+
+      outputDiv.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
